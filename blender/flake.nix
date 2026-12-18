@@ -266,6 +266,15 @@
             hash = "sha256-gBlYDuG3Ji5QX0GWoAI3zPdDyI0gWzjTQgFRBnbmCwk=";
           };
         };
+
+        blender_5_3 = mkBlender {
+          pname = "blender-bin";
+          version = "5.3.1";
+          src = import <nix/fetchurl.nix> {
+            url = "https://ftp.nluug.nl/pub/graphics/blender/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz";
+            hash = "sha256-gBlYDuG3Ji5QX0GWoAI3zPdDyI0gWzjTQgFRBnbmCwk=";
+          };
+        };
       };
 
       lib.mkBlender = mkBlender;
