@@ -17,8 +17,8 @@
 
         let
           libs =
-            [ wayland libdecor xorg.libX11 xorg.libXi xorg.libXxf86vm xorg.libXfixes xorg.libXrender libxkbcommon libGLU libglvnd numactl SDL2 libdrm ocl-icd stdenv.cc.cc.lib openal alsa-lib pulseaudio ]
-            ++ lib.optionals (lib.versionAtLeast version "3.5") [ xorg.libSM xorg.libICE zlib ]
+            [ wayland libdecor libx11 libxi libxxf86vm libxfixes libxrender libxkbcommon libGLU libglvnd numactl SDL2 libdrm ocl-icd stdenv.cc.cc.lib openal alsa-lib pulseaudio ]
+            ++ lib.optionals (lib.versionAtLeast version "3.5") [ libsm libice zlib ]
             ++ lib.optionals (lib.versionAtLeast version "4.5") [ vulkan-loader ];
         in
 
@@ -272,7 +272,7 @@
           version = "5.3.1";
           src = import <nix/fetchurl.nix> {
             url = "https://ftp.nluug.nl/pub/graphics/blender/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz";
-            hash = "sha256-gBlYDuG3Ji5QX0GWoAI3zPdDyI0gWzjTQgFRBnbmCwk=";
+            hash = "sha256-MpSZJTJbuF7kJz6kwFhBqnq62BxVScFUNAn2gkvBgv4=";
           };
         };
       };
